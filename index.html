@@ -26,6 +26,24 @@
             width: 100vw;
             height: 100vh;
         }
+        .etiqueta-edificio-principal {
+            background: transparent;
+            border: none;
+            box-shadow: none;
+            color: #00b8da;
+            font-weight: 800;
+            font-size: 12px;
+            text-shadow:
+                -1px -1px 0 #0f172a,
+                 1px -1px 0 #0f172a,
+                -1px  1px 0 #0f172a,
+                 1px  1px 0 #0f172a,
+                 0px  0px 4px rgba(0, 0, 0, 0.85);
+            padding: 0;
+        }
+        .etiqueta-edificio-principal::before {
+            display: none;
+        }
         </style>
         <title>Atlas de uso de los edificios</title>
     </head>
@@ -381,6 +399,14 @@
             var anioConst = formatProp(p['anio_const']);
             var coordX = formatProp(p['x'], 2);
             var coordY = formatProp(p['y'], 2);
+
+            if (p['id_edifici'] !== null && p['id_edifici'] !== undefined && String(p['id_edifici']).trim() !== '') {
+                layer.bindTooltip(String(p['id_edifici']), {
+                    permanent: true,
+                    direction: 'center',
+                    className: 'etiqueta-edificio-principal'
+                });
+            }
 
             var popupContent = '<div style="font-family: \'Segoe UI\', Arial, sans-serif; width: 280px; border: 1px solid #cbd5e1; border-radius: 6px; overflow: hidden; background: #ffffff;">' +
                 '<div style="background: #0f294a; color: #ffffff; padding: 5px 10px; overflow: hidden;">' +
